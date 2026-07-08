@@ -1,12 +1,11 @@
 # PARAGON
 
 ## GDExtension
-This project uses **GDExtension** to compile C++ code into a dynamic library that Godot loads at runtime,
-letting me work on the game in C++ without the trouble of recompiling the whole engine every time I make
-changes. This'll be one of several projects I use to practice C++ (*even if it ends up being overkill*). 
+This project uses **GDExtension** to compile `.cpp` files into a `.dll` for Godot to load at runtime,
+allowing me to work on the game in C++ without recompiling the whole engine every time changes are made. 
 
-To build the project:
-```scons platform=windows target=template-debug```
+Run `scons platform=windows target=template-debug` to build the project.
 
 ## Quick Start
 1. Clone the repository.
+2. ...
