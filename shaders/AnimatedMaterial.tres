@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dttiuldgsjdtb"]
+
+[ext_resource type="Shader" uid="uid://uhnqsy31ahhr" path="res://shaders/AnimatedMaterial.gdshader" id="1_0csga"]
+[ext_resource type="Texture2D" uid="uid://c717lgkqvv4ns" path="res://shaders/1000_F_192822274_tnkjOXr7hfMkRt9ypyN2VdeP3GCN7d7r.jpg" id="2_p7olk"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0csga")
+shader_parameter/size = 0.4
+shader_parameter/intensity = 0.7
+shader_parameter/wobble_amplitude = 0.02
+shader_parameter/frame_time = 0.17
+shader_parameter/light_direction = Vector3(-0.483, 0.866, -0.129)
+shader_parameter/hatch = ExtResource("2_p7olk")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/hatch_size = 50.0

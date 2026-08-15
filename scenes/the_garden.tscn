@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://cyfw8pna1oiwj"]
+
+[ext_resource type="Script" uid="uid://q0576p70sema" path="res://scenes/film_grain.gd" id="1_bjfhc"]
+[ext_resource type="Texture2D" uid="uid://bhogbc27i8vkc" path="res://assets/bkgd/1.png" id="2_t2git"]
+[ext_resource type="Texture2D" uid="uid://boens4e2tu06l" path="res://assets/bkgd/2.png" id="3_dmj8l"]
+[ext_resource type="Texture2D" uid="uid://c10k21j2a071i" path="res://assets/bkgd/3.png" id="4_xkun5"]
+[ext_resource type="Texture2D" uid="uid://cn6q1qdjaogh4" path="res://assets/bkgd/4.png" id="5_3colv"]
+[ext_resource type="Texture2D" uid="uid://b0ua8aegymlgb" path="res://assets/bkgd/5.png" id="6_on3t2"]
+[ext_resource type="PackedScene" uid="uid://celbmcqd5c8gk" path="res://scenes/player2.tscn" id="7_3kdjo"]
+[ext_resource type="Shader" uid="uid://crpyta0xjtibf" path="res://shaders/PostProcessShader.gdshader" id="8_s6guk"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_l45x4"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a77oq"]
+width = 1920
+height = 1080
+noise = SubResource("FastNoiseLite_l45x4")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uekp"]
+size = Vector2(240, 457)
+
+[sub_resource type="QuadMesh" id="QuadMesh_uh4ls"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t2git"]
+render_priority = 1
+shader = ExtResource("8_s6guk")
+shader_parameter/depth_treshold = 0.05
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bi85"]
+size = Vector2(7218, 154)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ue0w"]
+size = Vector2(141.5, 67.5)
+
+[sub_resource type="TileSet" id="TileSet_fra3a"]
+
+[node name="Node2D" type="Node2D" unique_id=1313878882]
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1228409918]
+modulate = Color(1, 1, 1, 0.15686275)
+offset_left = -3098.0
+offset_top = -2142.0
+offset_right = 4145.0
+offset_bottom = 1069.0
+texture = SubResource("NoiseTexture2D_a77oq")
+script = ExtResource("1_bjfhc")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1436056580]
+z_as_relative = false
+texture_filter = 1
+
+[node name="Parallax2D" type="Parallax2D" parent="Node2D" unique_id=1820107175]
+z_index = -20
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1920, 1080)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D" unique_id=1591728252]
+texture_filter = 1
+position = Vector2(-2033, -735.9999)
+scale = Vector2(1.2988137, 1.3055218)
+texture = ExtResource("2_t2git")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Node2D" unique_id=1445543139]
+z_index = -4096
+texture_filter = 1
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(500, 0)
+repeat_times = 23
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D2" unique_id=1602239807]
+z_as_relative = false
+texture_filter = 1
+position = Vector2(114, -20.999985)
+rotation = 0.08726646
+scale = Vector2(4.0373716, 3.9428904)
+texture = ExtResource("3_dmj8l")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Node2D" unique_id=1009781946]
+scroll_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D3" unique_id=2116043678]
+texture_filter = 1
+position = Vector2(157, -315)
+scale = Vector2(4.1969266, 3.095391)
+texture = ExtResource("4_xkun5")
+
+[node name="Parallax2D4" type="Parallax2D" parent="Node2D" unique_id=1577039764]
+scroll_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D4" unique_id=1803955218]
+z_index = -5
+texture_filter = 1
+position = Vector2(634.4999, 343)
+scale = Vector2(5.8660007, 0.7777753)
+texture = ExtResource("5_3colv")
+
+[node name="Parallax2D5" type="Parallax2D" parent="Node2D" unique_id=731736359]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D5" unique_id=760232759]
+z_index = -100
+texture_filter = 1
+position = Vector2(3015, 563)
+scale = Vector2(2.9935064, 2.5926294)
+texture = ExtResource("6_on3t2")
+
+[node name="Parallax2D6" type="Parallax2D" parent="Node2D" unique_id=1356366917]
+scroll_scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D6" unique_id=1871293347]
+texture_filter = 1
+position = Vector2(2942, 3090.0002)
+scale = Vector2(2.9935064, 2.5926294)
+
+[node name="Player" type="Player" parent="." unique_id=454016028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=482919287]
+position = Vector2(-4, -234)
+shape = SubResource("RectangleShape2D_3uekp")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Player" unique_id=99879480]
+offset_left = -251.0
+offset_top = -519.0
+offset_right = 261.0
+offset_bottom = -7.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="Player/SubViewportContainer" unique_id=1948986307]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="CharacterBody3D" parent="Player/SubViewportContainer/SubViewport" unique_id=1051987974 instance=ExtResource("7_3kdjo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03564453, -0.010018766, -0.00015640259)
+
+[node name="Camera3D" type="Camera3D" parent="Player/SubViewportContainer/SubViewport" unique_id=550629494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004574895, 0.99513113, 3.1906362)
+projection = 1
+fov = 50.0
+size = 2.039
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/SubViewportContainer/SubViewport/Camera3D" unique_id=1464218559]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_uh4ls")
+surface_material_override/0 = SubResource("ShaderMaterial_t2git")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Player/SubViewportContainer/SubViewport" unique_id=1795938748]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=822651142]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1345694065]
+position = Vector2(523, 75)
+shape = SubResource("RectangleShape2D_8bi85")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1630642491]
+offset_left = -4823.0
+offset_top = 2218.0
+offset_right = 2405.0
+offset_bottom = 2333.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=2053247588]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1037821901]
+position = Vector2(2227, -27)
+shape = SubResource("RectangleShape2D_4ue0w")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=2119266103]
+offset_left = 2150.0
+offset_top = -70.0
+offset_right = 2296.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2088963068]
+position = Vector2(104, -237)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="TileMap" type="TileMap" parent="." unique_id=959643726]
+tile_set = SubResource("TileSet_fra3a")
+format = 2
