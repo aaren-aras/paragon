@@ -1,5 +1,3 @@
-# PARAGON
-
 ![README Banner](readme-banner.png)
 
 ## GDExtension
