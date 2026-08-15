@@ -1,6 +1,6 @@
 # PARAGON
 
-![README Banner](README Banner.png)
+![README Banner](readme-banner.png)
 
 ## GDExtension
 This project uses **GDExtension** to compile `.cpp` files into a `.dll` for Godot to load at runtime,
