@@ -3,6 +3,7 @@
 
 # SCons build artifacts
 native/target/
+*.obj
 *.exp
 *.lib
 
